@@ -24,6 +24,7 @@ if (!defined('ABSPATH')) {
 
 define('WEB3E_CRYPTO_VERSION', '0.1.0');
 define('WEB3E_CRYPTO_PATH', plugin_dir_path(__FILE__));
+define('WEB3E_CRYPTO_URL', plugin_dir_url(__FILE__));
 
 // Bundled SDK (vendored from web3e/crypto-gateway-php via bin/sync-sdk.sh — no Composer on the host required).
 require_once WEB3E_CRYPTO_PATH . 'includes/lib/Web3e/Gateway/GatewayException.php';

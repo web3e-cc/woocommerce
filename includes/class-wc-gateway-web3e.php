@@ -17,6 +17,7 @@ class WC_Gateway_Web3e extends WC_Payment_Gateway
     public function __construct()
     {
         $this->id                 = 'web3e';
+        $this->icon               = apply_filters('web3e_gateway_icon', WEB3E_CRYPTO_URL . 'assets/web3e-icon.svg');
         $this->method_title       = __('Web3e Crypto', 'web3e-crypto');
         $this->method_description = __('Accept crypto (USDT and more) via Web3e hosted checkout.', 'web3e-crypto');
         $this->has_fields         = false;
