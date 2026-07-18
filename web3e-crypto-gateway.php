@@ -3,13 +3,13 @@
  * Plugin Name:       Web3e Crypto Payments for WooCommerce
  * Plugin URI:        https://web3e.cc
  * Description:       Accept USDT and other crypto via the Web3e payment gateway — hosted checkout + signed IPN.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Author:            Web3e
  * Author URI:        https://web3e.cc
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * WC requires at least: 6.0
- * WC tested up to:   9.9
+ * WC tested up to:   10.9
  * Text Domain:       web3e-crypto
  * Domain Path:       /languages
  * License:           GPLv2 or later
@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('WEB3E_CRYPTO_VERSION', '0.1.0');
+define('WEB3E_CRYPTO_VERSION', '0.2.0');
 define('WEB3E_CRYPTO_PATH', plugin_dir_path(__FILE__));
 define('WEB3E_CRYPTO_URL', plugin_dir_url(__FILE__));
 
@@ -32,11 +32,18 @@ require_once WEB3E_CRYPTO_PATH . 'includes/lib/Web3e/Gateway/Signer.php';
 require_once WEB3E_CRYPTO_PATH . 'includes/lib/Web3e/Gateway/Client.php';
 require_once WEB3E_CRYPTO_PATH . 'includes/lib/Web3e/Gateway/WebhookVerifier.php';
 
-// Declare High-Performance Order Storage (HPOS) compatibility.
+// Declare High-Performance Order Storage (HPOS) + Cart/Checkout blocks compatibility.
 add_action('before_woocommerce_init', static function () {
     if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', __FILE__, true);
     }
+});
+
+// Register the payment method with the Checkout block (WooCommerce Blocks).
+add_action('woocommerce_blocks_payment_method_type_registration', static function ($registry) {
+    require_once WEB3E_CRYPTO_PATH . 'includes/class-web3e-blocks-support.php';
+    $registry->register(new Web3e_Blocks_Support());
 });
 
 add_action('plugins_loaded', static function () {
