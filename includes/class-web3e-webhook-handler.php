@@ -27,8 +27,8 @@ class Web3e_Webhook_Handler
     public function handle(): void
     {
         $raw        = file_get_contents('php://input');
-        $webhook_id = isset($_SERVER['HTTP_WEBHOOK_ID']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_WEBHOOK_ID'])) : '';
-        $signature  = isset($_SERVER['HTTP_WEBHOOK_SIGNATURE']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_WEBHOOK_SIGNATURE'])) : '';
+        $webhook_id = isset($_SERVER['HTTP_SM_WEBHOOK_ID']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_SM_WEBHOOK_ID'])) : '';
+        $signature  = isset($_SERVER['HTTP_SM_WEBHOOK_SIGNATURE']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_SM_WEBHOOK_SIGNATURE'])) : '';
 
         $settings = get_option('woocommerce_web3e_settings', []);
         $secret   = isset($settings['webhook_secret']) ? $settings['webhook_secret'] : '';
