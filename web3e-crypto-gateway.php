@@ -3,7 +3,7 @@
  * Plugin Name:       Web3e Crypto Payments for WooCommerce
  * Plugin URI:        https://web3e.cc
  * Description:       Accept USDT and other crypto via the Web3e payment gateway — hosted checkout + signed IPN.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Author:            Web3e
  * Author URI:        https://web3e.cc
  * Requires at least: 5.8
