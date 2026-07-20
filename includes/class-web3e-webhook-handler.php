@@ -42,7 +42,7 @@ class Web3e_Webhook_Handler
 
         $event   = json_decode((string) $raw, true);
         $payment = isset($event['payment']) && is_array($event['payment']) ? $event['payment'] : [];
-        $order_id = isset($payment['merchant_order_id']) ? $payment['merchant_order_id'] : null;
+        $order_id = isset($payment['merchantOrderId']) ? $payment['merchantOrderId'] : null;
         $status   = isset($payment['status']) ? $payment['status'] : '';
 
         if ($order_id !== null) {

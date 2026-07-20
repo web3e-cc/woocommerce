@@ -94,18 +94,18 @@ class WC_Gateway_Web3e extends WC_Payment_Gateway
         try {
             $invoice = $client->createInvoice(
                 [
-                    'order_id'         => (string) $order->get_id(),
-                    'order_amount'     => (string) $order->get_total(),
-                    'order_currency'   => $order->get_currency(),
-                    'order_description' => sprintf(
+                    'orderId'         => (string) $order->get_id(),
+                    'orderAmount'     => (string) $order->get_total(),
+                    'orderCurrency'   => $order->get_currency(),
+                    'orderDescription' => sprintf(
                         /* translators: %s: order number */
                         __('Order %s', 'web3e-crypto'),
                         $order->get_order_number()
                     ),
-                    'success_url'  => $this->get_return_url($order),
-                    'cancel_url'   => $order->get_cancel_order_url_raw(),
-                    'callback_url' => Web3e_Webhook_Handler::url(),
-                    'buyer_email'  => $order->get_billing_email(),
+                    'successUrl'  => $this->get_return_url($order),
+                    'cancelUrl'   => $order->get_cancel_order_url_raw(),
+                    'callbackUrl' => Web3e_Webhook_Handler::url(),
+                    'buyerEmail'  => $order->get_billing_email(),
                 ],
                 // Stable idempotency key so a double-submit never mints two invoices.
                 'wc-' . $order->get_id() . '-' . $order->get_order_key()
@@ -115,7 +115,7 @@ class WC_Gateway_Web3e extends WC_Payment_Gateway
             return ['result' => 'failure'];
         }
 
-        if (empty($invoice['checkout_url'])) {
+        if (empty($invoice['checkoutUrl'])) {
             wc_add_notice(__('Payment error: no checkout URL returned.', 'web3e-crypto'), 'error');
             return ['result' => 'failure'];
         }
@@ -131,7 +131,7 @@ class WC_Gateway_Web3e extends WC_Payment_Gateway
 
         return [
             'result'   => 'success',
-            'redirect' => $invoice['checkout_url'],
+            'redirect' => $invoice['checkoutUrl'],
         ];
     }
 }
