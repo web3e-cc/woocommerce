@@ -4,7 +4,7 @@ Tags: woocommerce, crypto, usdt, payment gateway, cryptocurrency
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,9 @@ Whatever your Web3e merchant account enables (USDT and other networks/assets).
 That depends on your Web3e merchant settlement mode; the plugin works with either.
 
 == Changelog ==
+
+= 0.4.1 =
+* Fix: checkout failed with "Idempotency-Key header is required" — the bundled SDK sent the pre-rename header. Updated to SDK 1.0.2.
 
 = 0.1.0 =
 * Initial release: hosted-checkout gateway + signed IPN handler.
