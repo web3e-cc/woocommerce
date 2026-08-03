@@ -4,7 +4,7 @@ Accept USDT and other crypto in WooCommerce via the **Web3e** gateway — hosted
 
 ## How it works
 
-1. At checkout the plugin calls `POST /invoices` and redirects the buyer to the returned `checkout_url`.
+1. At checkout the plugin calls `POST /invoices` and redirects the buyer to the returned `checkoutUrl`.
 2. When the payment is credited, Web3e POSTs a **signed** IPN to `?wc-api=web3e_gateway`.
 3. The handler verifies the `Webhook-Signature`, then calls `payment_complete()` on the order.
 
